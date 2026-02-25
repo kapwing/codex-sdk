@@ -52,7 +52,8 @@ const PLATFORM_PACKAGE_BY_TARGET: Record<string, string> = {
   "aarch64-pc-windows-msvc": "@openai/codex-win32-arm64",
 };
 
-const moduleRequire = createRequire(import.meta.url);
+const isEsm = typeof __filename === "undefined";
+const moduleRequire = createRequire(isEsm ? import.meta.url : __filename);
 
 export class CodexExec {
   private executablePath: string;
